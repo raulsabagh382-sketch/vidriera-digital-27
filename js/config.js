@@ -25,6 +25,10 @@ window.VD_CONFIG = {
     },
     proyecto: function (proyecto) {
       return 'Hola Raúl, vi el trabajo de ' + proyecto + ' y quiero algo parecido.';
+    },
+    // Sección "Para estudiantes": "una presentación" o "un video"
+    estudiante: function (trabajo) {
+      return 'Hola Raúl, soy estudiante y quiero consultar por ' + trabajo + '.';
     }
   }
 };

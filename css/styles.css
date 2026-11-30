@@ -17,6 +17,7 @@
   --gris-texto: #4A6E78;
   --borde: #DCD8CC;
   --hueso-2: #E9E6DC;           /* fondo de tarjetas/franjas sobre hueso */
+  --hueso-3: #ECE9DF;           /* franjas que separan secciones hueso (texto gris con contraste AA) */
   --texto-claro-2: #BFD0D2;     /* texto secundario sobre petróleo */
   --borde-oscuro: #1E6274;      /* bordes sobre petróleo */
   --blanco: #FFFFFF;            /* solo para el "papel" de los mockups */
@@ -285,6 +286,7 @@ button { font: inherit; color: inherit; }
   font-family: var(--font-titulo);
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   transition: background-color .2s var(--ease);
 }
 .nav-principal a:hover { background: var(--petroleo-oscuro); }
@@ -309,7 +311,8 @@ button { font: inherit; color: inherit; }
 .menu-boton[aria-expanded="true"] .icono-cerrar { display: block; }
 
 /* Mobile: hamburguesa */
-@media (max-width: 959.98px) {
+/* Hamburguesa hasta 1100 px: con 5 ítems el menú no entra en una fila más angosta */
+@media (max-width: 1099.98px) {
   .js .menu-boton { display: inline-flex; }
   .js .nav-principal + .header-acciones { margin-left: auto; }
   .js .nav-principal {
@@ -555,10 +558,11 @@ button { font: inherit; color: inherit; }
   letter-spacing: -0.01em;
 }
 .problema-cierre {
+  max-width: 30ch;
   margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
   font-family: var(--font-titulo);
   font-weight: 700;
-  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
   letter-spacing: -0.02em;
   line-height: 1.15;
 }
@@ -572,6 +576,51 @@ button { font: inherit; color: inherit; }
 }
 @media (min-width: 640px) {
   .problema-grilla { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- 11b. Así te encuentran ---------- */
+.encuentran {
+  background: var(--hueso-3);
+  padding-block: clamp(3.5rem, 2.8rem + 3vw, 5.5rem);
+}
+.encuentran .seccion-cabecera { margin-bottom: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem); }
+.encuentran-pasos {
+  display: grid;
+  gap: 1.75rem;
+}
+.encuentran-paso {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+}
+.encuentran-paso .servicio-icono { flex: none; margin-bottom: 0; }
+.encuentran-paso h3 { font-size: var(--fs-h3); }
+.encuentran-paso p { margin-top: .4rem; color: var(--gris-texto); }
+.encuentran-ejemplo {
+  max-width: 44rem;
+  margin-top: clamp(2rem, 1.6rem + 1.6vw, 3rem);
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--borde);
+  color: var(--gris-texto);
+  font-size: var(--fs-small);
+}
+/* Después de la franja, Servicios vuelve a su aire completo arriba */
+.encuentran + .servicios { padding-top: var(--seccion); }
+
+@media (min-width: 960px) {
+  .encuentran-pasos { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .encuentran-paso { flex-direction: column; gap: 1.1rem; }
+  /* Flecha fina entre pasos */
+  .encuentran-paso { position: relative; }
+  .encuentran-paso:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: calc(56px + 1rem);
+    right: -1.25rem;
+    height: 1px;
+    background: var(--borde);
+  }
 }
 
 /* ---------- 12. Servicios ---------- */
@@ -839,6 +888,23 @@ button { font: inherit; color: inherit; }
 }
 @media (min-width: 960px) {
   .destacado-partes { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- 14b. Para estudiantes ---------- */
+.estudiantes { background: var(--hueso-3); }
+.estudiantes-grilla {
+  display: grid;
+  gap: 1rem;
+}
+.tarjeta-estudiante { background: var(--hueso); }
+.estudiantes-nota {
+  max-width: 44rem;
+  margin-top: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
+  color: var(--gris-texto);
+  font-size: var(--fs-small);
+}
+@media (min-width: 640px) {
+  .estudiantes-grilla { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
 }
 
 /* ---------- 15. Cómo trabajamos ---------- */
