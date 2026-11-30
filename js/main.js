@@ -15,8 +15,7 @@
      mensajes salgan de un solo lugar.
        data-wa="general"
        data-wa="servicio" data-wa-item="un menú digital"
-       data-wa="proyecto" data-wa-item="Mostra La Hilacha"
-       data-wa="estudiante" data-wa-item="una presentación"         */
+       data-wa="proyecto" data-wa-item="Mostra La Hilacha"          */
   function armarLinksWhatsApp(raiz) {
     if (!cfg) return;
     (raiz || document).querySelectorAll('[data-wa]').forEach(function (a) {
@@ -25,7 +24,6 @@
       var texto = cfg.mensajes.general;
       if (tipo === 'servicio' && item) texto = cfg.mensajes.servicio(item);
       if (tipo === 'proyecto' && item) texto = cfg.mensajes.proyecto(item);
-      if (tipo === 'estudiante' && item) texto = cfg.mensajes.estudiante(item);
       a.href = cfg.linkWhatsApp(texto);
     });
 
@@ -82,7 +80,7 @@
     });
 
     // Si se agranda la pantalla con el menú abierto, se cierra
-    window.matchMedia('(min-width: 1100px)').addEventListener('change', function (mq) {
+    window.matchMedia('(min-width: 960px)').addEventListener('change', function (mq) {
       if (mq.matches) cerrar(false);
     });
   }

@@ -70,7 +70,7 @@ window.VD_TRABAJOS = [
     rubro: 'Producto digital (juegos imprimibles)',
     tipo: 'Landing de venta: qué incluye, cómo funciona, galería, próximos lanzamientos con lista de espera y preguntas frecuentes',
     etiqueta: 'Proyecto propio',
-    nota: 'Mi propia marca de juegos imprimibles: la landing que la vende.',
+    nota: 'Nuestra propia marca de juegos imprimibles: la landing que la vende.',
     url: 'https://kits-juegos.vercel.app/',
     captura: 'assets/trabajos/mundo-kit-desktop.webp',
     alt: 'Landing de Mundo Kit que vende el kit de juegos navideños «La Sobremesa»'

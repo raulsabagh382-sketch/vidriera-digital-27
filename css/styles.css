@@ -12,6 +12,12 @@
   --lima: #B8F35C;
   --lima-oscuro: #5E8F1A;
 
+  /* Acentos SOLO para detalles chicos (máx. ~5 % de lo que se ve entre los dos).
+     Nunca de fondo de sección, ni en botones principales, ni en texto corrido.
+     Sobre ellos el texto va siempre en petróleo. */
+  --lavanda: #B9A8FF;
+  --naranja: #FF8A3D;
+
   /* Derivados */
   --petroleo-oscuro: #08303A;
   --gris-texto: #4A6E78;
@@ -311,8 +317,7 @@ button { font: inherit; color: inherit; }
 .menu-boton[aria-expanded="true"] .icono-cerrar { display: block; }
 
 /* Mobile: hamburguesa */
-/* Hamburguesa hasta 1100 px: con 5 ítems el menú no entra en una fila más angosta */
-@media (max-width: 1099.98px) {
+@media (max-width: 959.98px) {
   .js .menu-boton { display: inline-flex; }
   .js .nav-principal + .header-acciones { margin-left: auto; }
   .js .nav-principal {
@@ -444,6 +449,16 @@ button { font: inherit; color: inherit; }
 .hero h1 {
   font-size: var(--fs-h1);
   max-width: 13ch;
+}
+/* Palabra clave del hero: fondo lavanda, texto petróleo */
+.resaltado {
+  background: var(--lavanda);
+  color: var(--petroleo);
+  padding: 0 .14em;
+  margin: 0 -.02em;
+  border-radius: .12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 .hero-bajada {
   margin-top: 1.5rem;
@@ -630,6 +645,7 @@ button { font: inherit; color: inherit; }
   gap: 1rem;
 }
 .tarjeta-servicio {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: .9rem;
@@ -654,9 +670,27 @@ button { font: inherit; color: inherit; }
 .servicio-ideal { font-size: var(--fs-small); }
 .servicio-ideal strong { color: var(--petroleo); font-weight: 500; }
 .tarjeta-servicio .link-flecha { margin-top: auto; align-self: flex-start; }
+.chip-nuevo {
+  position: absolute;
+  top: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  right: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  padding: .3rem .75rem;
+  border-radius: var(--pill);
+  background: var(--lavanda);
+  color: var(--petroleo);
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  font-size: .8125rem;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
 
 @media (min-width: 640px) {
   .servicios-grilla { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+}
+@media (min-width: 960px) {
+  .servicios-grilla { grid-template-columns: repeat(3, 1fr); }
 }
 
 /* ---------- 13. Para quién (chips) ---------- */
@@ -750,7 +784,7 @@ button { font: inherit; color: inherit; }
   text-transform: uppercase;
   line-height: 1.2;
 }
-.sello--cliente { background: var(--petroleo); color: var(--lima); }
+.sello--cliente { background: var(--lavanda); color: var(--petroleo); }
 .sello--demo { border: 1.5px solid var(--gris-texto); color: var(--petroleo); }
 .sello--propio { border: 1.5px solid var(--petroleo); background: var(--hueso); color: var(--petroleo); }
 
@@ -890,23 +924,6 @@ button { font: inherit; color: inherit; }
   .destacado-partes { grid-template-columns: 1fr 1fr; }
 }
 
-/* ---------- 14b. Para estudiantes ---------- */
-.estudiantes { background: var(--hueso-3); }
-.estudiantes-grilla {
-  display: grid;
-  gap: 1rem;
-}
-.tarjeta-estudiante { background: var(--hueso); }
-.estudiantes-nota {
-  max-width: 44rem;
-  margin-top: clamp(1.75rem, 1.4rem + 1.5vw, 2.5rem);
-  color: var(--gris-texto);
-  font-size: var(--fs-small);
-}
-@media (min-width: 640px) {
-  .estudiantes-grilla { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
-}
-
 /* ---------- 15. Cómo trabajamos ---------- */
 .pasos {
   display: grid;
@@ -927,23 +944,26 @@ button { font: inherit; color: inherit; }
   color: var(--lima);
   margin-bottom: 1.25rem;
 }
+.paso:nth-child(even) .paso-numero { color: var(--lavanda); }
 .paso h3 { font-size: var(--fs-h3); margin-bottom: .5rem; }
 .paso p { color: var(--texto-claro-2); }
 
 .plazo {
   display: inline-flex;
   align-items: center;
-  gap: .75rem;
+  gap: .6rem;
   margin-top: 2rem;
-  padding: .85rem 1.5rem;
+  padding: .7rem 1.35rem;
   border-radius: var(--pill);
-  background: var(--petroleo-oscuro);
+  background: var(--naranja);
+  color: var(--petroleo);
   font-family: var(--font-titulo);
-  font-weight: 500;
-  font-size: 1.125rem;
+  font-weight: 700;
+  font-size: 1.1875rem;
+  line-height: 1.25;
+  transform: rotate(-1.5deg);
 }
-.plazo .icono { color: var(--lima); }
-.plazo strong { color: var(--lima); font-weight: 700; }
+.plazo .icono { flex: none; color: var(--petroleo); }
 
 @media (min-width: 640px) {
   .pasos { grid-template-columns: repeat(2, 1fr); }
@@ -990,6 +1010,10 @@ button { font: inherit; color: inherit; }
 }
 .acordeon summary::after { transform: rotate(90deg); }
 .acordeon details[open] summary::after { transform: rotate(0deg); }
+.acordeon details.pregunta-clave {
+  border-left: 3px solid var(--naranja);
+  padding-left: 1rem;
+}
 .acordeon details p {
   padding: 0 3rem 1.5rem 0;
   color: var(--gris-texto);

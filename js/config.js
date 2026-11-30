@@ -19,16 +19,12 @@ window.VD_CONFIG = {
 
   // Mensajes precargados de WhatsApp
   mensajes: {
-    general: 'Hola Raúl, vi tu web y quiero consultar por una página web.',
+    general: 'Hola Vidriera Digital, vi tu web y quiero consultar por una página web.',
     servicio: function (servicio) {
-      return 'Hola Raúl, quiero consultar por ' + servicio + '.';
+      return 'Hola Vidriera Digital, quiero consultar por ' + servicio + '.';
     },
     proyecto: function (proyecto) {
-      return 'Hola Raúl, vi el trabajo de ' + proyecto + ' y quiero algo parecido.';
-    },
-    // Sección "Para estudiantes": "una presentación" o "un video"
-    estudiante: function (trabajo) {
-      return 'Hola Raúl, soy estudiante y quiero consultar por ' + trabajo + '.';
+      return 'Hola Vidriera Digital, vi el trabajo de ' + proyecto + ' y quiero algo parecido.';
     }
   }
 };
