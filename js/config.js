@@ -19,7 +19,7 @@ window.VD_CONFIG = {
 
   // Mensajes precargados de WhatsApp
   mensajes: {
-    general: 'Hola Raúl, vi tu web y quiero consultar por una página para mi negocio.',
+    general: 'Hola Raúl, vi tu web y quiero consultar por una página web.',
     servicio: function (servicio) {
       return 'Hola Raúl, quiero consultar por ' + servicio + '.';
     },
