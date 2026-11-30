@@ -101,7 +101,7 @@
      ahí ya hay botones de WhatsApp grandes y así no tapa contenido. */
   function iniciarFlotante() {
     var flotante = document.querySelector('.wa-flotante');
-    var zonas = document.querySelectorAll('.hero, .cta-final, .site-footer');
+    var zonas = document.querySelectorAll('.hero, .cta-final, .site-footer, .footer-simple');
     if (!flotante || !zonas.length || !('IntersectionObserver' in window)) return;
     var visibles = new Set();
     var obs = new IntersectionObserver(function (entradas) {

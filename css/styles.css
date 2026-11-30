@@ -945,6 +945,110 @@ button { font: inherit; color: inherit; }
   }
 }
 
+/* ---------- 17. Precios (oculto por defecto) ---------- */
+.planes {
+  display: grid;
+  gap: 1rem;
+}
+.plan {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+}
+.plan--destacado { border: 2px solid var(--petroleo); }
+.plan h3 { font-size: var(--fs-h3); }
+.plan-precio {
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+}
+.plan .btn { margin-top: auto; }
+@media (min-width: 960px) {
+  .planes { grid-template-columns: repeat(3, 1fr); }
+}
+
+.presupuesto-medida {
+  background: var(--hueso-2);
+  padding-block: 1.75rem;
+}
+.presupuesto-medida-interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+}
+.presupuesto-medida p {
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  font-size: clamp(1.125rem, 1.05rem + .4vw, 1.375rem);
+}
+.presupuesto-medida strong { font-weight: 700; }
+
+/* ---------- 18. CTA final ---------- */
+.cta-final { text-align: center; }
+.cta-interior {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+.cta-final h2 {
+  font-size: clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem);
+  max-width: 14ch;
+}
+.cta-final p { color: var(--texto-claro-2); max-width: 32rem; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); }
+.cta-acciones {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 1rem;
+}
+.link-flecha--claro {
+  color: var(--hueso);
+  text-decoration-color: var(--lima);
+}
+.link-flecha--claro .icono { width: 22px; height: 22px; }
+@media (max-width: 479.98px) {
+  .cta-acciones, .cta-acciones .btn { width: 100%; }
+}
+
+/* ---------- 19. Página 404 ---------- */
+.error-404 {
+  min-height: calc(100vh - var(--header-h) - 120px);
+  display: grid;
+  align-items: center;
+  padding-block: var(--seccion);
+}
+.error-404 .error-codigo {
+  margin: 0;
+  max-width: none;
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  font-size: clamp(5rem, 3rem + 10vw, 10rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--hueso);
+}
+.error-404 h1 { font-size: var(--fs-h2); margin-top: 1rem; }
+.error-404 p { margin-top: 1rem; color: var(--texto-claro-2); max-width: 32rem; font-size: 1.125rem; }
+.error-404 .hero-botones { margin-top: 2rem; }
+
+.footer-simple {
+  background: var(--petroleo-oscuro);
+  color: var(--texto-claro-2);
+  padding-block: 1.75rem;
+  font-size: var(--fs-small);
+}
+.footer-simple .contenedor { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+.footer-simple p { margin: 0; }
+.footer-simple a { color: var(--hueso); }
+
 /* ---------- 8. Aparición al hacer scroll ---------- */
 .js .revelar {
   opacity: 0;

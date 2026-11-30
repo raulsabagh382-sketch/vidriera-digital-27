@@ -267,7 +267,66 @@
       </div>
     </section>
 
-    <!-- SECCIONES -->
+    <!-- ================= 7. PRECIOS =================
+         CÓMO MOSTRAR LOS PRECIOS:
+         1. Completá los [PRECIO] de abajo.
+         2. Borrá la clase "is-hidden" de <section class="seccion precios is-hidden">.
+         3. Agregá la clase "is-hidden" al bloque <div class="presupuesto-medida"> de más abajo
+            (es el aviso "Presupuesto a medida, consultame" que se ve mientras los precios están ocultos).
+    -->
+    <section class="seccion precios is-hidden" id="precios" aria-labelledby="precios-titulo">
+      <div class="contenedor">
+        <div class="seccion-cabecera revelar">
+          <p class="etiqueta">Precios</p>
+          <h2 id="precios-titulo">Precios de referencia</h2>
+          <p>Cada proyecto se presupuesta a medida. Estos valores son un punto de partida.</p>
+        </div>
+        <ul class="planes" role="list">
+          <li class="plan revelar">
+            <h3>Landing</h3>
+            <p class="plan-precio">[PRECIO]</p>
+            <ul class="lista-check" role="list">
+              <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><span>Una página con todo lo de tu negocio</span></li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><span>Botón directo a WhatsApp</span></li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><span>Ubicación, horarios y servicios</span></li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><span>Pensada para el celular</span></li>
+            </ul>
+            <a class="btn btn--contorno" href="https://wa.me/5493854492121?text=Hola%20Ra%C3%BAl%2C%20quiero%20consultar%20por%20el%20plan%20Landing." data-wa="servicio" data-wa-item="el plan Landing" target="_blank" rel="noopener">Consultar</a>
+          </li>
+          <li class="plan plan--destacado revelar">
+            <h3>Catálogo o menú</h3>
+            <p class="plan-precio">[PRECIO]</p>
+            <ul class="lista-check" role="list">
+              <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><span>Todo lo de Landing</span></li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><span>Catálogo de productos o carta online</span></li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><span>Pedidos armados por WhatsApp</span></li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><span>QR para las mesas (menú digital)</span></li>
+            </ul>
+            <a class="btn" href="https://wa.me/5493854492121?text=Hola%20Ra%C3%BAl%2C%20quiero%20consultar%20por%20el%20plan%20Cat%C3%A1logo%20o%20men%C3%BA." data-wa="servicio" data-wa-item="el plan Catálogo o menú" target="_blank" rel="noopener">Consultar</a>
+          </li>
+          <li class="plan revelar">
+            <h3>Turnos y gestión</h3>
+            <p class="plan-precio">[PRECIO]</p>
+            <ul class="lista-check" role="list">
+              <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><span>Todo lo de Landing</span></li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><span>Reservas de turnos online</span></li>
+              <li><svg class="icono" aria-hidden="true"><use href="#i-check"/></svg><span>Panel a medida para tu negocio</span></li>
+            </ul>
+            <a class="btn btn--contorno" href="https://wa.me/5493854492121?text=Hola%20Ra%C3%BAl%2C%20quiero%20consultar%20por%20el%20plan%20Turnos%20y%20gesti%C3%B3n." data-wa="servicio" data-wa-item="el plan Turnos y gestión" target="_blank" rel="noopener">Consultar</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Aviso visible mientras los precios estén ocultos -->
+    <div class="presupuesto-medida">
+      <div class="contenedor presupuesto-medida-interior revelar">
+        <p><strong>¿Cuánto sale?</strong> Presupuesto a medida, consultame.</p>
+        <a class="link-flecha" href="https://wa.me/5493854492121?text=Hola%20Ra%C3%BAl%2C%20quiero%20consultar%20por%20un%20presupuesto." data-wa="servicio" data-wa-item="un presupuesto" target="_blank" rel="noopener">
+          Pedir presupuesto <svg class="icono" aria-hidden="true"><use href="#i-flecha"/></svg>
+        </a>
+      </div>
+    </div>
 
     <!-- ================= 8. PREGUNTAS FRECUENTES ================= -->
     <section class="seccion preguntas" id="preguntas" aria-labelledby="preguntas-titulo">
@@ -303,6 +362,24 @@
             <summary>¿Qué necesito para empezar?</summary>
             <p>Tu logo (si tenés), fotos, textos básicos y ganas.</p>
           </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. CTA FINAL ================= -->
+    <section class="seccion oscuro cta-final" aria-labelledby="cta-titulo">
+      <div class="contenedor cta-interior revelar">
+        <h2 id="cta-titulo">¿Arrancamos con tu web?<span class="cursor" aria-hidden="true">_</span></h2>
+        <p>Contame qué hace tu negocio y te paso una propuesta, sin compromiso.</p>
+        <div class="cta-acciones">
+          <a class="btn btn--lima btn--grande" href="https://wa.me/5493854492121?text=Hola%20Ra%C3%BAl%2C%20vi%20tu%20web%20y%20quiero%20consultar%20por%20una%20p%C3%A1gina%20para%20mi%20negocio." data-wa="general" target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#i-wa"/></svg>
+            Escribime por WhatsApp
+          </a>
+          <a class="link-flecha link-flecha--claro" href="https://instagram.com/vidriera.digital26" data-ig target="_blank" rel="noopener">
+            <svg class="icono" aria-hidden="true"><use href="#i-instagram"/></svg>
+            Seguime en Instagram
+          </a>
         </div>
       </div>
     </section>
