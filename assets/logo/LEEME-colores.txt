@@ -1,0 +1,6 @@
+VIDRIERA DIGITAL — Paleta oficial
+Petróleo (fondo principal): #0F4C5C
+Hueso (texto / logo):       #F3F1EA
+Lima (acento, botones):     #B8F35C
+Lima oscuro (acento sobre fondo claro): #5E8F1A
+Tipografía: Space Grotesk (Bold para títulos, Medium para "DIGITAL") — gratis en Google Fonts
