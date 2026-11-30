@@ -1,0 +1,444 @@
+/* =========================================================
+   Vidriera Digital — estilos
+   Mobile first · breakpoints: 640 / 960 / 1200 px
+   Paleta 60/30/10: hueso (fondo) · petróleo (texto y secciones) · lima (acento)
+   ========================================================= */
+
+/* ---------- 1. Variables ---------- */
+:root {
+  /* Paleta de marca */
+  --hueso: #F3F1EA;
+  --petroleo: #0F4C5C;
+  --lima: #B8F35C;
+  --lima-oscuro: #5E8F1A;
+
+  /* Derivados */
+  --petroleo-oscuro: #08303A;
+  --gris-texto: #4A6E78;
+  --borde: #DCD8CC;
+  --hueso-2: #E9E6DC;           /* fondo de tarjetas/franjas sobre hueso */
+  --texto-claro-2: #BFD0D2;     /* texto secundario sobre petróleo */
+  --borde-oscuro: #1E6274;      /* bordes sobre petróleo */
+  --blanco: #FFFFFF;            /* solo para el "papel" de los mockups */
+
+  /* Tipografía */
+  --font-titulo: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-cuerpo: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --fs-h1: clamp(2.5rem, 1.6rem + 4.2vw, 4.5rem);      /* 40 → 72 px */
+  --fs-h2: clamp(2rem, 1.55rem + 2vw, 3rem);           /* 32 → 48 px */
+  --fs-h3: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);   /* 20 → 24 px */
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.15vw, 1.125rem); /* 17 → 18 px */
+  --fs-small: 0.9375rem;
+  --fs-label: 0.875rem;
+
+  /* Espacios */
+  --gutter: clamp(1.25rem, 0.9rem + 1.6vw, 2rem);
+  --seccion: clamp(4.5rem, 3.4rem + 5vw, 8rem);
+  --max: 1200px;
+
+  /* Formas */
+  --radio: 16px;
+  --radio-sm: 10px;
+  --pill: 999px;
+
+  --header-h: 72px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* ---------- 2. Reset y base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+}
+
+body {
+  margin: 0;
+  background: var(--hueso);
+  color: var(--petroleo);
+  font-family: var(--font-cuerpo);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+
+p { margin: 0; }
+p + p { margin-top: 1em; }
+
+a { color: inherit; }
+
+ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
+
+button { font: inherit; color: inherit; }
+
+/* Íconos de línea (sprite en el HTML) */
+.icono {
+  width: 24px; height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+/* Foco visible: petróleo sobre hueso, lima sobre petróleo */
+:focus-visible {
+  outline: 3px solid var(--petroleo);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+.oscuro :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--lima);
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.saltar {
+  position: absolute;
+  left: 1rem; top: -100px;
+  z-index: 100;
+  background: var(--petroleo);
+  color: var(--hueso);
+  padding: .75rem 1.25rem;
+  border-radius: var(--pill);
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  text-decoration: none;
+}
+.saltar:focus { top: 1rem; }
+.saltar:focus-visible { outline-color: var(--lima); }
+
+.is-hidden { display: none !important; }
+
+/* ---------- 3. Layout ---------- */
+.contenedor {
+  width: 100%;
+  max-width: calc(var(--max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.seccion { padding-block: var(--seccion); }
+
+.oscuro {
+  background: var(--petroleo);
+  color: var(--hueso);
+}
+
+.seccion-cabecera {
+  max-width: 44rem;
+  margin-bottom: clamp(2.5rem, 2rem + 2vw, 4rem);
+}
+.seccion-cabecera h2 { font-size: var(--fs-h2); }
+.seccion-cabecera p {
+  margin-top: 1rem;
+  color: var(--gris-texto);
+  font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem);
+}
+.oscuro .seccion-cabecera p { color: var(--texto-claro-2); }
+
+.etiqueta {
+  display: inline-block;
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--gris-texto);
+  margin-bottom: 1rem;
+}
+.oscuro .etiqueta { color: var(--lima); }
+
+/* Cursor de marca "_" */
+.cursor {
+  display: inline-block;
+  color: var(--lima);
+  animation: parpadeo 1s steps(1, end) infinite;
+}
+.cursor--claro { color: var(--petroleo); }
+@keyframes parpadeo {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+/* ---------- 4. Botones ---------- */
+.btn {
+  --btn-bg: var(--petroleo);
+  --btn-fg: var(--hueso);
+  --btn-borde: var(--petroleo);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .8rem 1.5rem;
+  border: 2px solid var(--btn-borde);
+  border-radius: var(--pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  font-size: 1.0625rem;
+  line-height: 1.2;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color .2s var(--ease), color .2s var(--ease),
+              border-color .2s var(--ease), transform .2s var(--ease);
+}
+.btn svg { width: 22px; height: 22px; flex: none; }
+.btn:hover { --btn-bg: var(--petroleo-oscuro); --btn-borde: var(--petroleo-oscuro); transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+/* Lima: solo sobre petróleo */
+.btn--lima { --btn-bg: var(--lima); --btn-fg: var(--petroleo); --btn-borde: var(--lima); }
+.btn--lima:hover { --btn-bg: var(--hueso); --btn-borde: var(--hueso); --btn-fg: var(--petroleo); }
+
+/* Contorno sobre petróleo */
+.btn--contorno-claro { --btn-bg: transparent; --btn-fg: var(--hueso); --btn-borde: var(--texto-claro-2); }
+.btn--contorno-claro:hover { --btn-bg: var(--hueso); --btn-fg: var(--petroleo); --btn-borde: var(--hueso); }
+
+/* Contorno sobre hueso */
+.btn--contorno { --btn-bg: transparent; --btn-fg: var(--petroleo); --btn-borde: var(--petroleo); }
+.btn--contorno:hover { --btn-bg: var(--petroleo); --btn-fg: var(--hueso); --btn-borde: var(--petroleo); }
+
+.btn--grande { min-height: 60px; padding: 1rem 2rem; font-size: 1.1875rem; }
+.btn--chico { min-height: 44px; padding: .55rem 1.1rem; font-size: 1rem; }
+
+/* Link con flecha */
+.link-flecha {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 44px;
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  color: var(--petroleo);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+  text-decoration-color: var(--lima-oscuro);
+}
+.link-flecha svg { width: 18px; height: 18px; transition: transform .2s var(--ease); }
+.link-flecha:hover svg { transform: translateX(4px); }
+
+/* ---------- 5. Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--hueso);
+  border-bottom: 1px solid transparent;
+  transition: border-color .25s var(--ease);
+}
+.site-header.con-scroll { border-bottom-color: var(--borde); }
+
+.header-interior {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: var(--header-h);
+}
+
+.logo { display: inline-flex; align-items: center; min-height: 44px; flex: none; }
+/* El SVG del logo trae aire interno (~12 % a la izquierda): se compensa con margen negativo */
+.logo img { width: auto; height: 60px; margin-left: -24px; }
+
+.nav-principal { margin-left: auto; }
+.nav-principal ul { display: flex; gap: .25rem; }
+.nav-principal a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 .85rem;
+  border-radius: var(--pill);
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .2s var(--ease);
+}
+.nav-principal a:hover { background: var(--hueso-2); }
+
+.header-acciones { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
+.nav-principal + .header-acciones { margin-left: 0; }
+
+.menu-boton {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px; height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--pill);
+  background: transparent;
+  cursor: pointer;
+}
+.menu-boton svg { width: 26px; height: 26px; }
+.menu-boton .icono-cerrar { display: none; }
+.menu-boton[aria-expanded="true"] .icono-abrir { display: none; }
+.menu-boton[aria-expanded="true"] .icono-cerrar { display: block; }
+
+/* Mobile: hamburguesa */
+@media (max-width: 959.98px) {
+  .js .menu-boton { display: inline-flex; }
+  .js .nav-principal {
+    position: absolute;
+    top: 100%;
+    left: 0; right: 0;
+    margin: 0;
+    background: var(--hueso);
+    border-bottom: 1px solid var(--borde);
+    padding: .5rem var(--gutter) 1.25rem;
+    display: none;
+  }
+  .js .nav-principal.abierto { display: block; }
+  .js .nav-principal ul { flex-direction: column; gap: 0; }
+  .js .nav-principal a {
+    min-height: 56px;
+    padding: 0 .25rem;
+    border-radius: 0;
+    border-bottom: 1px solid var(--borde);
+    font-size: 1.25rem;
+  }
+  .js .nav-principal li:last-child a { border-bottom: 0; }
+  .js .nav-principal a:hover { background: transparent; }
+
+  /* Sin JS, la navegación pasa a una segunda fila con scroll horizontal */
+  html:not(.js) .header-interior { flex-wrap: wrap; height: auto; padding-block: .75rem; }
+  html:not(.js) .nav-principal { order: 3; width: 100%; overflow-x: auto; margin: 0; }
+}
+
+@media (max-width: 400px) {
+  .logo img { height: 50px; margin-left: -20px; }
+  .header-acciones .btn--chico { padding-inline: .85rem; }
+}
+
+/* ---------- 6. Footer ---------- */
+.site-footer {
+  background: var(--petroleo-oscuro);
+  color: var(--hueso);
+  padding-block: clamp(3.5rem, 3rem + 2vw, 5rem) 2rem;
+}
+.footer-grilla {
+  display: grid;
+  gap: 2.5rem;
+}
+.footer-marca img { height: 68px; width: auto; margin-left: -27px; }
+.footer-marca p { margin-top: 1rem; color: var(--texto-claro-2); max-width: 22rem; }
+
+.footer-titulo {
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  font-size: var(--fs-label);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--lima);
+  margin-bottom: .75rem;
+}
+.footer-lista li + li { margin-top: .25rem; }
+.footer-lista a,
+.footer-lista span {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  min-height: 44px;
+  text-decoration: none;
+  color: var(--hueso);
+}
+.footer-lista a:hover { text-decoration: underline; text-decoration-color: var(--lima); text-underline-offset: 4px; }
+.footer-lista svg { width: 20px; height: 20px; color: var(--lima); flex: none; }
+
+.footer-base {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .5rem 2rem;
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--borde-oscuro);
+  color: var(--texto-claro-2);
+  font-size: var(--fs-small);
+}
+.footer-base p { margin: 0; }
+
+@media (min-width: 640px) {
+  .footer-grilla { grid-template-columns: 1fr 1fr; }
+  .footer-marca { grid-column: 1 / -1; }
+}
+@media (min-width: 960px) {
+  .footer-grilla { grid-template-columns: 1.4fr 1fr 1fr; }
+  .footer-marca { grid-column: auto; }
+}
+
+/* Espacio extra abajo en mobile para que el botón flotante no tape el pie */
+@media (max-width: 639.98px) {
+  .site-footer { padding-bottom: 6.5rem; }
+}
+
+/* ---------- 7. Botón flotante de WhatsApp ---------- */
+.wa-flotante {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: var(--lima);
+  color: var(--petroleo);
+  border: 2px solid var(--petroleo);
+  text-decoration: none;
+  transition: transform .2s var(--ease), opacity .25s var(--ease), visibility .25s;
+}
+.wa-flotante svg { width: 28px; height: 28px; }
+.wa-flotante:hover { transform: scale(1.06); }
+.wa-flotante:focus-visible { outline-color: var(--petroleo); }
+/* Se oculta mientras se ve el hero (ahí ya están los botones grandes) */
+.wa-flotante.oculto { opacity: 0; visibility: hidden; transform: translateY(12px); }
+
+/* ---------- 8. Aparición al hacer scroll ---------- */
+.js .revelar {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.js .revelar.visible { opacity: 1; transform: none; }
+
+/* ---------- 9. Movimiento reducido ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .cursor { animation: none; }
+  .js .revelar { opacity: 1; transform: none; }
+}
