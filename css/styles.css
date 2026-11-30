@@ -84,7 +84,7 @@ p + p { margin-top: 1em; }
 
 a { color: inherit; }
 
-ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
+:where(ul[role="list"], ol[role="list"]) { list-style: none; margin: 0; padding: 0; }
 
 button { font: inherit; color: inherit; }
 
@@ -307,6 +307,7 @@ button { font: inherit; color: inherit; }
 /* Mobile: hamburguesa */
 @media (max-width: 959.98px) {
   .js .menu-boton { display: inline-flex; }
+  .js .nav-principal + .header-acciones { margin-left: auto; }
   .js .nav-principal {
     position: absolute;
     top: 100%;
@@ -422,6 +423,224 @@ button { font: inherit; color: inherit; }
 .wa-flotante:focus-visible { outline-color: var(--petroleo); }
 /* Se oculta mientras se ve el hero (ahí ya están los botones grandes) */
 .wa-flotante.oculto { opacity: 0; visibility: hidden; transform: translateY(12px); }
+
+/* ---------- 10. Hero ---------- */
+.hero {
+  padding-block: clamp(3rem, 2rem + 5vw, 6.5rem) clamp(3.5rem, 2.5rem + 5vw, 7rem);
+  overflow: hidden;
+}
+.hero-grilla {
+  display: grid;
+  gap: clamp(3rem, 2rem + 4vw, 4.5rem);
+  align-items: center;
+}
+.hero h1 {
+  font-size: var(--fs-h1);
+  max-width: 13ch;
+}
+.hero-bajada {
+  margin-top: 1.5rem;
+  max-width: 34rem;
+  font-size: clamp(1.125rem, 1.05rem + .4vw, 1.375rem);
+  color: var(--texto-claro-2);
+}
+.hero-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+  margin-top: 2.25rem;
+}
+.hero-confianza {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1.5rem;
+  margin-top: 2.25rem;
+  font-size: var(--fs-small);
+  color: var(--texto-claro-2);
+}
+.hero-confianza li { display: inline-flex; align-items: center; gap: .45rem; }
+.hero-confianza .icono { width: 18px; height: 18px; color: var(--lima); stroke-width: 2.25; }
+
+@media (max-width: 479.98px) {
+  .hero-botones .btn { width: 100%; }
+  .hero-confianza { flex-direction: column; }
+}
+
+/* Mockups de dispositivos (CSS puro) */
+.hero-visual {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  margin-inline: auto;
+  padding-right: 12%;
+  padding-bottom: 6%;
+}
+.mock-laptop-pantalla {
+  border: clamp(6px, 1.2vw, 12px) solid var(--petroleo-oscuro);
+  border-bottom-width: clamp(14px, 2.4vw, 24px);
+  border-radius: 14px 14px 4px 4px;
+  background: var(--petroleo-oscuro);
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.mock-laptop-pantalla img,
+.mock-celu-pantalla img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+}
+.mock-laptop-base {
+  position: relative;
+  height: clamp(10px, 1.6vw, 16px);
+  margin-inline: -7%;
+  background: var(--texto-claro-2);
+  border-radius: 0 0 14px 14px;
+}
+.mock-laptop-base::before {
+  content: "";
+  position: absolute;
+  left: 50%; top: 0;
+  width: 16%; height: 40%;
+  transform: translateX(-50%);
+  background: var(--borde-oscuro);
+  border-radius: 0 0 8px 8px;
+}
+.mock-celu {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 27%;
+  padding: clamp(4px, .8vw, 7px);
+  background: var(--petroleo-oscuro);
+  border: 1px solid var(--borde-oscuro);
+  border-radius: clamp(18px, 3.4vw, 30px);
+}
+.mock-celu-pantalla {
+  aspect-ratio: 390 / 844;
+  border-radius: clamp(13px, 2.6vw, 24px);
+  overflow: hidden;
+  background: var(--hueso);
+}
+
+@media (min-width: 960px) {
+  .hero-grilla { grid-template-columns: 1.05fr 1fr; }
+  .hero-visual { max-width: none; }
+}
+
+/* ---------- 11. El problema ---------- */
+.problema { padding-bottom: calc(var(--seccion) * .5); }
+.problema-grilla {
+  display: grid;
+  gap: 1rem;
+}
+.tarjeta-problema {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  background: var(--hueso-2);
+  border-radius: var(--radio);
+}
+.tarjeta-problema .icono { width: 36px; height: 36px; color: var(--lima-oscuro); }
+.tarjeta-problema p {
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  font-size: clamp(1.25rem, 1.15rem + .4vw, 1.5rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+.problema-cierre {
+  margin-top: clamp(2rem, 1.5rem + 2vw, 3rem);
+  font-family: var(--font-titulo);
+  font-weight: 700;
+  font-size: clamp(1.625rem, 1.3rem + 1.4vw, 2.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.problema-cierre::after {
+  content: "";
+  display: block;
+  width: 64px; height: 4px;
+  margin-top: .9rem;
+  background: var(--lima-oscuro);
+  border-radius: 2px;
+}
+@media (min-width: 640px) {
+  .problema-grilla { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ---------- 12. Servicios ---------- */
+.servicios { padding-top: calc(var(--seccion) * .5); }
+.servicios-grilla {
+  display: grid;
+  gap: 1rem;
+}
+.tarjeta-servicio {
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+  padding: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  transition: border-color .25s var(--ease), transform .25s var(--ease);
+}
+.tarjeta-servicio:hover { border-color: var(--petroleo); }
+.servicio-icono {
+  display: grid;
+  place-items: center;
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  background: var(--petroleo);
+  color: var(--lima);
+  margin-bottom: .35rem;
+}
+.servicio-icono .icono { width: 28px; height: 28px; }
+.tarjeta-servicio h3 { font-size: var(--fs-h3); }
+.tarjeta-servicio > p { color: var(--gris-texto); }
+.servicio-ideal { font-size: var(--fs-small); }
+.servicio-ideal strong { color: var(--petroleo); font-weight: 500; }
+.tarjeta-servicio .link-flecha { margin-top: auto; align-self: flex-start; }
+
+@media (min-width: 640px) {
+  .servicios-grilla { grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+}
+
+/* ---------- 13. Para quién (chips) ---------- */
+.para-quien {
+  background: var(--hueso-2);
+  padding-block: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+}
+.para-quien-interior {
+  display: grid;
+  gap: 1.25rem;
+  align-items: center;
+}
+.para-quien-titulo {
+  font-size: var(--fs-h3);
+  white-space: nowrap;
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  list-style: none;
+  margin: 0; padding: 0;
+}
+.chips li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: .4rem 1.1rem;
+  border: 1.5px solid var(--petroleo);
+  border-radius: var(--pill);
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  font-size: 1rem;
+}
+@media (min-width: 960px) {
+  .para-quien-interior { grid-template-columns: auto 1fr; gap: 2.5rem; }
+}
 
 /* ---------- 8. Aparición al hacer scroll ---------- */
 .js .revelar {
