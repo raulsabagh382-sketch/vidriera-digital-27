@@ -15,7 +15,7 @@ window.VD_CONFIG = {
 
   // Dominio del sitio. Si pasás a dominio propio, cambialo acá
   // y también en los HTML (ver README, sección "Dominio propio").
-  siteUrl: 'https://vidrieradigital.pages.dev',
+  siteUrl: 'https://vidrieradigital.vercel.app',
 
   // Mensajes precargados de WhatsApp
   mensajes: {

@@ -1,9 +1,9 @@
 # Vidriera Digital — sitio web
 
 Sitio oficial de **Vidriera Digital**: páginas web para negocios y profesionales.
-HTML, CSS y JavaScript sin frameworks y **sin paso de build**: se sube tal cual a Cloudflare Pages.
+HTML, CSS y JavaScript sin frameworks y **sin paso de build**: se sube tal cual a Vercel.
 
-- Sitio: https://vidrieradigital.pages.dev
+- Sitio: https://vidrieradigital.vercel.app
 - Repositorio: https://github.com/raulsabagh382-sketch/vidriera-digital-27 (rama `main`)
 
 ---
@@ -23,7 +23,7 @@ HTML, CSS y JavaScript sin frameworks y **sin paso de build**: se sube tal cual 
 ├── assets/og-image.png     Imagen que aparece al compartir el link (1200×630)
 ├── favicon.svg, apple-touch-icon.png
 ├── robots.txt, sitemap.xml
-└── _headers                Cache y seguridad para Cloudflare Pages
+└── vercel.json             URLs limpias, cache y cabeceras de seguridad para Vercel
 ```
 
 ## Verlo en tu compu
@@ -61,7 +61,7 @@ completá los `[PRECIO]`, sacá la clase `is-hidden` de la sección y agregásel
 
 ---
 
-## Cómo publicar (GitHub → Cloudflare Pages)
+## Cómo publicar (GitHub → Vercel)
 
 ### La primera vez
 
@@ -69,21 +69,21 @@ completá los `[PRECIO]`, sacá la clase `is-hidden` de la sección y agregásel
    ```powershell
    git push -u origin main
    ```
-2. Entrá a https://dash.cloudflare.com → **Workers & Pages** → **Create** → pestaña **Pages** → **Connect to Git**.
-3. Elegí el repositorio `vidriera-digital-27`.
-4. Configuración del build:
-   - **Project name:** `vidrieradigital` (define la URL `vidrieradigital.pages.dev`; si está tomado, Cloudflare te propone otro).
-   - **Production branch:** `main`
-   - **Framework preset:** `None`
-   - **Build command:** dejalo vacío
-   - **Build output directory:** `/`
-5. **Save and Deploy**. En un minuto queda online.
+2. Entrá a https://vercel.com e iniciá sesión con tu cuenta de GitHub.
+3. **Add New…** → **Project**. En la lista de repositorios, tocá **Import** en `vidriera-digital-27`.
+   Si no aparece, tocá **Adjust GitHub App Permissions** y dale acceso a ese repositorio.
+4. En **Configure Project**:
+   - **Project Name:** `vidrieradigital` (define la URL `vidrieradigital.vercel.app`; si está tomado, Vercel usa otro nombre parecido).
+   - **Framework Preset:** `Other`
+   - **Root Directory:** `./` (la raíz del repo)
+   - **Build and Output Settings:** dejá **Build Command** vacío y **Output Directory** en la raíz. No hay nada que compilar.
+5. **Deploy**. En menos de un minuto queda online.
 
-Si Cloudflare te asignó otra URL, cambiala siguiendo los pasos de "Dominio propio".
+Si Vercel te asignó otra URL, cambiala siguiendo los pasos de "Dominio propio".
 
 ### Las siguientes veces
 
-Cada `git push` a `main` publica solo:
+Cada `git push` a `main` publica solo en producción:
 
 ```powershell
 git add -A
@@ -95,10 +95,18 @@ git commit -m "Describí el cambio"
 git push
 ```
 
+Si subís otra rama, Vercel arma una **vista previa** con su propio link, sin tocar la web publicada. Sirve para probar cambios antes de pasarlos a `main`.
+
+### Qué hace `vercel.json`
+
+- `cleanUrls`: las páginas se ven sin `.html` (por ejemplo, `/404` en vez de `/404.html`).
+- Cabeceras de seguridad básicas (`X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`).
+- Cache de un año para `/assets`, `/css` y `/js`.
+- La página `404.html` la usa Vercel sola para cualquier dirección que no exista.
+
 ### Cache
 
-`_headers` le pide al navegador que guarde CSS, JS e imágenes por un año (la web carga más rápido).
-Por eso los HTML piden los archivos con un número de versión, por ejemplo `css/styles.css?v=1`.
+Como el navegador guarda CSS, JS e imágenes por un año (la web carga más rápido), los HTML piden esos archivos con un número de versión, por ejemplo `css/styles.css?v=1`.
 **Cada vez que cambies un CSS o JS, subí ese número** (`?v=2`, `?v=3`…) en `index.html` (y en `404.html` si corresponde).
 Si reemplazás una imagen, usá un nombre de archivo nuevo.
 
@@ -107,8 +115,8 @@ Si reemplazás una imagen, usá un nombre de archivo nuevo.
 ## Cómo pasar a dominio propio (por ejemplo, `vidrieradigital.com.ar`)
 
 1. Comprá el dominio (para `.com.ar`, en https://nic.ar).
-2. En Cloudflare Pages → tu proyecto → **Custom domains** → **Set up a custom domain**, y seguí los pasos (te indica qué DNS configurar).
-3. Reemplazá `https://vidrieradigital.pages.dev` por el dominio nuevo en:
+2. En Vercel → tu proyecto → **Settings** → **Domains** → **Add**, escribí el dominio y seguí los pasos (te indica qué registros DNS cargar donde compraste el dominio).
+3. Reemplazá `https://vidrieradigital.vercel.app` por el dominio nuevo en:
    - `js/config.js` (`siteUrl`)
    - `index.html` (canónica, Open Graph, Twitter y el bloque JSON-LD; están juntos en el `<head>`)
    - `sitemap.xml`
@@ -117,5 +125,7 @@ Si reemplazás una imagen, usá un nombre de archivo nuevo.
 
 ## Métricas (opcional)
 
-El sitio no usa cookies ni trackers. Si querés ver visitas, activá **Cloudflare Web Analytics** desde el panel del proyecto
-(Metrics → Web Analytics): no usa cookies. En el `<head>` de `index.html` hay un comentario con el script, por si lo preferís manual.
+El sitio no usa cookies ni trackers. Si querés ver visitas, usá **Vercel Web Analytics** (no usa cookies):
+
+1. En Vercel → tu proyecto → **Analytics** → **Enable**.
+2. En el `<head>` de `index.html` hay un comentario `MÉTRICAS`: descomentá la línea del script, subí el cambio y listo.
