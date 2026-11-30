@@ -3,7 +3,7 @@
 Sitio oficial de **Vidriera Digital**: páginas web para negocios y profesionales.
 HTML, CSS y JavaScript sin frameworks y **sin paso de build**: se sube tal cual a Vercel.
 
-- Sitio: https://vidrieradigital.vercel.app
+- Sitio: https://vidriera-digital-27.vercel.app
 - Repositorio: https://github.com/raulsabagh382-sketch/vidriera-digital-27 (rama `main`)
 
 ---
@@ -73,7 +73,7 @@ completá los `[PRECIO]`, sacá la clase `is-hidden` de la sección y agregásel
 3. **Add New…** → **Project**. En la lista de repositorios, tocá **Import** en `vidriera-digital-27`.
    Si no aparece, tocá **Adjust GitHub App Permissions** y dale acceso a ese repositorio.
 4. En **Configure Project**:
-   - **Project Name:** `vidrieradigital` (define la URL `vidrieradigital.vercel.app`; si está tomado, Vercel usa otro nombre parecido).
+   - **Project Name:** `vidriera-digital-27` (define la URL `vidriera-digital-27.vercel.app`).
    - **Framework Preset:** `Other`
    - **Root Directory:** `./` (la raíz del repo)
    - **Build and Output Settings:** dejá **Build Command** vacío y **Output Directory** en la raíz. No hay nada que compilar.
@@ -116,7 +116,7 @@ Si reemplazás una imagen, usá un nombre de archivo nuevo.
 
 1. Comprá el dominio (para `.com.ar`, en https://nic.ar).
 2. En Vercel → tu proyecto → **Settings** → **Domains** → **Add**, escribí el dominio y seguí los pasos (te indica qué registros DNS cargar donde compraste el dominio).
-3. Reemplazá `https://vidrieradigital.vercel.app` por el dominio nuevo en:
+3. Reemplazá `https://vidriera-digital-27.vercel.app` por el dominio nuevo en:
    - `js/config.js` (`siteUrl`)
    - `index.html` (canónica, Open Graph, Twitter y el bloque JSON-LD; están juntos en el `<head>`)
    - `sitemap.xml`
